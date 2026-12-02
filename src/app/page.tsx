@@ -1,16 +1,41 @@
-export default function HomePage() {
+import fs from "node:fs";
+import path from "node:path";
+
+export default function Page() {
+  const stitchHtml = fs.readFileSync(
+    path.join(process.cwd(), ".stitch", "homepage.html"),
+    "utf8",
+  );
+  const responsiveOverrides = `
+    <style>
+      header a[data-path="landing-page"] span:first-child { white-space: nowrap; }
+      header img[alt="Profile"] { display: none; }
+      @media (max-width: 1100px) {
+        header nav { display: none !important; }
+        header > div { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+      }
+      @media (max-width: 640px) {
+        header > div { height: 4.5rem !important; padding-left: 1rem !important; padding-right: 1rem !important; }
+        header a[data-path="landing-page"] span:first-child { font-size: 1rem !important; }
+        header a[data-path="login"] { display: none !important; }
+        header a[data-path="signup"] { padding: .6rem .85rem !important; white-space: nowrap; }
+        main { padding-top: 4.5rem !important; }
+        main section:first-child { margin-top: -4.5rem !important; }
+        main section:first-child > div { min-height: 100svh !important; }
+        main section:first-child .max-w-2xl { max-width: 100% !important; }
+      }
+    </style>
+  `;
+  const html = stitchHtml.replace(
+    "</head>",
+    `${responsiveOverrides}</head>`,
+  );
+
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col justify-center gap-4 px-6 py-16">
-      <p className="text-sm tracking-[0.2em] uppercase text-[color:var(--accent)]">
-        Make My Marriage
-      </p>
-      <h1 className="text-4xl leading-tight md:text-5xl">
-        The operating system for managing an Indian wedding.
-      </h1>
-      <p className="max-w-xl text-lg text-black/70">
-        Project scaffold is ready. Foundation modules live under{" "}
-        <code className="rounded bg-black/5 px-1.5 py-0.5 text-sm">src/</code>.
-      </p>
-    </main>
+    <iframe
+      title="Make My Marriage"
+      srcDoc={html}
+      className="fixed inset-0 h-dvh w-full border-0"
+    />
   );
 }

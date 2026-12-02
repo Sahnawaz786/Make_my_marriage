@@ -32,6 +32,14 @@ yarn-error.log*
 .env
 .env*.local
 
+# local MCP secrets
+.cursor/mcp.json
+
+# Stitch exports (keep approved homepage baseline only)
+.stitch/*
+!.stitch/homepage.html
+public/images/homepage-reference.png
+
 # vercel
 .vercel
 
