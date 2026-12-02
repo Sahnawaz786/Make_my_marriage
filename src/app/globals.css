@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f2ec;
+  --foreground: #1f1a17;
+  --accent: #8b3a3a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Georgia, "Times New Roman", serif;
+}
